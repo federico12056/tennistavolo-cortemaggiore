@@ -131,7 +131,7 @@
     "giornata": "3^ Giornata",
     "data": "07/11/2026",
     "ora": "15.30",
-    "risultato": "-",
+    "risultato": "3 - 4",
     "casa": "PREMIX TENNISTAVOLO S. POLO",
     "trasferta": "Tennistavolo Montichiari"
   },
@@ -153,7 +153,7 @@
   },
   {
     "giornata": "10^ Giornata",
-    "data": "25/01/2027",
+    "data": "18/01/2027 *",
     "ora": "19.30",
     "risultato": "-",
     "casa": "VITANUOVA - TT MARCO POLO",
@@ -195,7 +195,7 @@
     "giornata": "4^ Giornata",
     "data": "14/11/2026",
     "ora": "15.30",
-    "risultato": "-",
+    "risultato": "6 - 1",
     "casa": "AON - VITTORIA _MILANO SPORT",
     "trasferta": "PREMIX TENNISTAVOLO S. POLO"
   },
@@ -211,7 +211,7 @@
     "giornata": "4^ Giornata",
     "data": "15/11/2026",
     "ora": "15.00",
-    "risultato": "-",
+    "risultato": "4 - 3",
     "casa": "RUNTHEONS - TT MARCO POLO",
     "trasferta": "TT - ARSENAL - GARDEN HOTEL"
   },
@@ -227,7 +227,7 @@
     "giornata": "4^ Giornata",
     "data": "14/11/2026",
     "ora": "15.00",
-    "risultato": "-",
+    "risultato": "4 - 3",
     "casa": "VITANUOVA - TT MARCO POLO",
     "trasferta": "Tennistavolo Montichiari"
   },
@@ -243,7 +243,7 @@
     "giornata": "4^ Giornata",
     "data": "14/11/2026",
     "ora": "16.00",
-    "risultato": "-",
+    "risultato": "3 - 4",
     "casa": "TECO-CATTINA CORTEMAGGIORE",
     "trasferta": "ASD US VILLA ROMANO'"
   },
@@ -259,7 +259,7 @@
     "giornata": "5^ Giornata",
     "data": "21/11/2026",
     "ora": "15.00",
-    "risultato": "-",
+    "risultato": "3 - 4",
     "casa": "Tennistavolo Montichiari",
     "trasferta": "TT - ARSENAL - GARDEN HOTEL"
   },
@@ -275,7 +275,7 @@
     "giornata": "5^ Giornata",
     "data": "22/11/2026",
     "ora": "15.00",
-    "risultato": "-",
+    "risultato": "1 - 6",
     "casa": "RUNTHEONS - TT MARCO POLO",
     "trasferta": "TECO-CATTINA CORTEMAGGIORE"
   },
@@ -291,7 +291,7 @@
     "giornata": "5^ Giornata",
     "data": "21/11/2026",
     "ora": "16.00",
-    "risultato": "-",
+    "risultato": "2 - 5",
     "casa": "ASD US VILLA ROMANO'",
     "trasferta": "AON - VITTORIA _MILANO SPORT"
   },
@@ -307,7 +307,7 @@
     "giornata": "5^ Giornata",
     "data": "22/11/2026",
     "ora": "10.00",
-    "risultato": "-",
+    "risultato": "5 - 2",
     "casa": "VITANUOVA - TT MARCO POLO",
     "trasferta": "PREMIX TENNISTAVOLO S. POLO"
   },
