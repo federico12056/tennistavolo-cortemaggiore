@@ -6,10 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Risultati | Tennistavolo Cortemaggiore</title>
+    <meta name="description" content="Risultati, calendario e classifica delle squadre del Tennistavolo Cortemaggiore nei campionati FITeT: B2, C1, D1, D2, D3 e femminile.">
 
     <link rel="stylesheet" href="css/style.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/vendor/supabase.js"></script>
 
     <style>
         /* INTRODUZIONE E BANNER */
@@ -180,6 +181,87 @@
             background-color: #fff4f3;
         }
 
+        /* CLASSIFICA */
+
+        .classifica {
+            margin-top: 40px;
+        }
+
+        .classifica h2 {
+            margin: 0 0 14px;
+            color: #173c70;
+        }
+
+        .classifica-tabella {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .classifica table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .classifica th,
+        .classifica td {
+            padding: 11px 12px;
+            text-align: center;
+            border-bottom: 1px solid #edf0f5;
+            white-space: nowrap;
+        }
+
+        .classifica thead th {
+            background: #173b67;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .classifica tbody th {
+            text-align: left;
+            font-weight: 600;
+            white-space: normal;
+            min-width: 170px;
+        }
+
+        .classifica tbody tr:last-child th,
+        .classifica tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .classifica tr.classifica-nostra th,
+        .classifica tr.classifica-nostra td {
+            background: #fff4f3;
+            color: #b3262e;
+            font-weight: 700;
+        }
+
+        @media (max-width: 520px) {
+            .classifica th,
+            .classifica td {
+                padding: 10px 7px;
+            }
+
+            .classifica tbody th {
+                min-width: 0;
+                font-size: 0.85rem;
+            }
+
+            /* Su telefono si nasconde la colonna "Partite" (resta la differenza) */
+            .classifica th:nth-child(6),
+            .classifica td:nth-child(6) {
+                display: none;
+            }
+        }
+
+        .classifica-nota {
+            margin-top: 10px;
+            color: #687386;
+            font-size: 0.85rem;
+        }
+
         /* RESPONSIVE */
 
         @media (max-width: 600px) {
@@ -212,13 +294,30 @@
             }
         }
     </style>
+    <!-- ICONE, ANTEPRIME SOCIAL E MOTORI DI RICERCA -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#102747">
+    <link rel="canonical" href="https://ttcortemaggiore.eu/risultati.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tennistavolo Cortemaggiore">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Risultati | Tennistavolo Cortemaggiore">
+    <meta property="og:description" content="Risultati, calendario e classifica delle squadre del Tennistavolo Cortemaggiore nei campionati FITeT: B2, C1, D1, D2, D3 e femminile.">
+    <meta property="og:url" content="https://ttcortemaggiore.eu/risultati.html">
+    <meta property="og:image" content="https://ttcortemaggiore.eu/img/anteprima-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo del Tennistavolo Cortemaggiore">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
 
 <header class="header">
     <a href="index.html" class="logo">
-        <img src="img/logo.png" alt="Tennistavolo Cortemaggiore">
+        <img src="img/logo.png" alt="Tennistavolo Cortemaggiore" width="618" height="266">
     </a>
 
     <button class="mobile-menu-toggle"
@@ -232,7 +331,7 @@
         <a href="index.html">Home</a>
         <a href="societa.html">Società</a>
         <a href="squadre.html">Squadre e giocatori</a>
-        <a href="risultati.html">Risultati</a>
+        <a href="risultati.html" aria-current="page">Risultati</a>
         <a href="notizie.html">News e annunci</a>
         <a href="galleria.html">Galleria</a>
         <a href="lezioni.html">Lezioni</a>
@@ -251,7 +350,7 @@
                     <h1>Risultati e calendario</h1>
                     <p>Segui le partite del Tennistavolo Cortemaggiore.</p>
                     <p id="descrizione-campionato">
-                        Campionato regionale D1 · TECO DEVOTI
+                        Campionato nazionale B2 · TECO-CATTINA CORTEMAGGIORE
                     </p>
                 </div>
             </div>
@@ -300,6 +399,35 @@
                 <p>Caricamento dei risultati...</p>
             </div>
 
+            <!-- CLASSIFICA -->
+            <section id="classifica" class="classifica" aria-labelledby="classifica-titolo" hidden>
+                <h2 id="classifica-titolo">Classifica</h2>
+
+                <div class="classifica-tabella">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col" title="Posizione">#</th>
+                                <th scope="col">Squadra</th>
+                                <th scope="col" title="Incontri giocati">G</th>
+                                <th scope="col" title="Incontri vinti">V</th>
+                                <th scope="col" title="Incontri persi">P</th>
+                                <th scope="col" title="Partite vinte e perse">Partite</th>
+                                <th scope="col" title="Differenza partite">+/−</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classifica-corpo"></tbody>
+                    </table>
+                </div>
+
+                <p class="classifica-nota">
+                    Classifica calcolata automaticamente dai risultati pubblicati
+                    (ordine: incontri vinti, poi differenza partite).
+                    Non tiene conto di eventuali penalizzazioni:
+                    fa fede la classifica ufficiale sul portale FITeT.
+                </p>
+            </section>
+
         </div>
     </section>
 
@@ -309,72 +437,116 @@
 <footer class="site-footer">
 
     <div class="footer-sponsors">
+
         <p class="footer-sponsors-title">I nostri sponsor</p>
 
         <div class="footer-sponsors-logos">
 
             <a href="https://www.metronottevigilanza.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Metronotte">
-                <img src="img/sponsor/metronotte.svg" alt="Metronotte" loading="lazy">
+                <img src="img/sponsor/metronotte.webp"
+                     alt="Metronotte"
+                     loading="lazy">
             </a>
 
             <a href="https://www.fumara.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Fumara">
-                <img src="img/sponsor/fumara.svg" alt="Fumara" loading="lazy">
+                <img src="img/sponsor/fumara.webp"
+                     alt="Fumara"
+                     loading="lazy">
             </a>
 
             <a href="https://welcome.quoting24.com/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Quoting 24">
-                <img src="img/sponsor/quoting24.svg" alt="Quoting 24" loading="lazy">
+                <img src="img/sponsor/quoting24.webp"
+                     alt="Quoting 24"
+                     loading="lazy">
             </a>
 
             <a href="https://www.gruppoteco.com/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="TECO">
-                <img src="img/sponsor/teco.svg" alt="TECO" loading="lazy">
+                <img src="img/sponsor/teco.svg"
+                     alt="TECO"
+                     loading="lazy">
             </a>
 
             <a href="https://www.meteservizi.it/home-page-it"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Mete">
-                <img src="img/sponsor/mete.svg" alt="Mete" loading="lazy">
+                <img src="img/sponsor/mete.svg"
+                     alt="Mete"
+                     loading="lazy">
             </a>
 
             <a href="https://cattina.info/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Cattina">
-                <img src="img/sponsor/cattina.svg" alt="Cattina" loading="lazy">
+                <img src="img/sponsor/cattina.svg"
+                     alt="Cattina"
+                     loading="lazy">
             </a>
 
             <a href="https://www.gmtermosanitari.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="GM Termosanitari">
-                <img src="img/sponsor/gm-termosanitari.svg" alt="GM Termosanitari" loading="lazy">
+                <img src="img/sponsor/gm-termosanitari.webp"
+                     alt="GM Termosanitari"
+                     loading="lazy">
             </a>
 
             <span class="footer-sponsor-no-link">
-                <img src="img/sponsor/costantini.svg" alt="Costantini" loading="lazy">
+                <img src="img/sponsor/costantini.svg"
+                     alt="Costantini"
+                     loading="lazy">
             </span>
 
             <a href="https://www.devoti-ecologia.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Devoti">
-                <img src="img/sponsor/devoti.svg" alt="Devoti" loading="lazy">
+                <img src="img/sponsor/devoti.webp"
+                     alt="Devoti"
+                     loading="lazy">
             </a>
 
             <a href="https://www.corteauto.com/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Corteauto">
-                <img src="img/sponsor/corteauto.svg" alt="Corteauto" loading="lazy">
+                <img src="img/sponsor/corteauto.webp"
+                     alt="Corteauto"
+                     loading="lazy">
             </a>
 
         </div>
+
     </div>
 
-    <p>© 2026 Tennistavolo Cortemaggiore SSD a r.l.</p>
+    <p class="footer-social">
+        <a href="https://www.facebook.com/tennistavolo.corte/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Pagina Facebook del Tennistavolo Cortemaggiore">
+            <img src="img/social/facebook.svg" alt="" width="22" height="22">
+        </a>
+        <a href="https://www.instagram.com/tennistavolo_corte/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Profilo Instagram del Tennistavolo Cortemaggiore">
+            <img src="img/social/instagram.svg" alt="" width="22" height="22">
+        </a>
+    </p>
+
+    <p>© <span class="anno-corrente">2026</span> Tennistavolo Cortemaggiore SSD a r.l.</p>
 
     <p>
         <a href="privacy.html">Privacy Policy</a>
@@ -387,63 +559,16 @@
 </footer>
 
 <!-- LOGICA RISULTATI E CALENDARIO -->
+<script src="js/partite.js"></script>
+
 <script>
 
+let partiteCampionato = [];
 let partiteCortemaggiore = [];
 let filtroAttivo = "tutte";
 let campionatoAttivo = "B2";
 
-const campionati = {
-    B2: {
-        file: "risultati-b2.json",
-        squadra: "TECO-CATTINA CORTEMAGGIORE",
-        descrizione: "Campionato nazionale B2 · TECO-CATTINA CORTEMAGGIORE",
-        calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=10&ANNO=41"
-    },
-    C1: {
-        file: "risultati-c1.json",
-        squadra: "TECO-METE CORTEMAGGIORE",
-        descrizione: "Campionato nazionale C1 · TECO-METE CORTEMAGGIORE",
-        calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=33&ANNO=41"
-    },
-    D1: {
-        file: "risultati-d1.json",
-        squadra: "TECO DEVOTI",
-        descrizione: "Campionato regionale D1 · TECO DEVOTI",
-        calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=903&ANNO=41"
-    },
-    D2: {
-        file: "risultati-d2.json",
-        squadra: "TECO COSTANTINI",
-        descrizione: "Campionato regionale D2 · TECO COSTANTINI",
-        calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=907&ANNO=41"
-    },
-    D3A: {
-        file: "risultati-d3a.json",
-        squadra: "TECO",
-        descrizione: "Campionato regionale D3/A · TECO",
-        calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=913&ANNO=41"
-    },
-    D3B: {
-        file: "risultati-d3b.json",
-        squadra: "TECO CORTEMAGGIORE",
-        descrizione: "Campionato regionale D3/B · TECO CORTEMAGGIORE",
-        calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=914&ANNO=41"
-    },
-    CF: {
-        file: "risultati-cf.json",
-        squadra: "TECO CATTINA",
-        descrizione: "Campionato femminile · TECO CATTINA",
-        calendario: null
-    }
-};
-
-function normalizza(testo) {
-    return (testo || "")
-        .trim()
-        .toUpperCase()
-        .replace(/\s+/g, " ");
-}
+const campionati = TTPartite.CAMPIONATI;
 
 // AGGIORNA IL COLLEGAMENTO AL CALENDARIO FITeT
 
@@ -464,6 +589,7 @@ async function caricaPartite() {
     const contenitore = document.getElementById("elenco-partite");
     const descrizione = document.getElementById("descrizione-campionato");
     const configurazione = campionati[campionatoAttivo];
+    const richiesto = campionatoAttivo;
 
     contenitore.innerHTML = "<p>Caricamento dei risultati...</p>";
     descrizione.textContent = configurazione.descrizione;
@@ -471,27 +597,25 @@ async function caricaPartite() {
     aggiornaCalendarioFitet();
 
     try {
-        const risposta = await fetch(configurazione.file);
+        const partite = await TTPartite.carica(richiesto);
 
-        if (!risposta.ok) {
-            throw new Error("Impossibile caricare " + configurazione.file);
-        }
+        // Se nel frattempo è stato scelto un altro campionato, ignora la risposta.
+        if (richiesto !== campionatoAttivo) return;
 
-        const partite = await risposta.json();
-        const squadra = normalizza(configurazione.squadra);
-
+        partiteCampionato = partite;
         partiteCortemaggiore = partite.filter(partita =>
-            normalizza(partita.casa).includes(squadra) ||
-            normalizza(partita.trasferta).includes(squadra)
+            TTPartite.coinvolge(partita, configurazione.squadra)
         );
 
         mostraPartite();
+        mostraClassifica();
 
     } catch (errore) {
         contenitore.innerHTML =
-            '<p class="risultato-vuoto">Non riesco a caricare i risultati. Controlla che il file JSON sia presente nella cartella principale.</p>';
+            '<p class="risultato-vuoto">Non riesco a caricare i risultati. Riprova tra qualche minuto.</p>';
 
         document.getElementById("conteggio-risultati").textContent = "";
+        document.getElementById("classifica").hidden = true;
         console.error(errore);
     }
 }
@@ -499,11 +623,10 @@ async function caricaPartite() {
 function mostraPartite() {
     const contenitore = document.getElementById("elenco-partite");
     const conteggio = document.getElementById("conteggio-risultati");
-    const squadra = normalizza(campionati[campionatoAttivo].squadra);
+    const squadra = campionati[campionatoAttivo].squadra;
 
     const partiteFiltrate = partiteCortemaggiore.filter(partita => {
-        const risultato = (partita.risultato || "").trim();
-        const giocata = risultato !== "" && risultato !== "-";
+        const giocata = TTPartite.punteggio(partita) !== null;
 
         if (filtroAttivo === "giocate") return giocata;
         if (filtroAttivo === "future") return !giocata;
@@ -511,25 +634,17 @@ function mostraPartite() {
         return true;
     });
 
+    // Ordine cronologico (le date con asterisco sono date variate).
     partiteFiltrate.sort((a, b) => {
+        const dataA = TTPartite.leggiData(a);
+        const dataB = TTPartite.leggiData(b);
+
+        if (dataA && dataB) return dataA - dataB;
+
         const giornataA = parseInt(a.giornata.match(/\d+/)?.[0] || "0", 10);
         const giornataB = parseInt(b.giornata.match(/\d+/)?.[0] || "0", 10);
 
-        if (giornataA !== giornataB) {
-            return giornataA - giornataB;
-        }
-
-        const dataA = (a.data || "").split("/");
-        const dataB = (b.data || "").split("/");
-
-        if (dataA.length === 3 && dataB.length === 3) {
-            const dataCompletaA = new Date(dataA[2], dataA[1] - 1, dataA[0]);
-            const dataCompletaB = new Date(dataB[2], dataB[1] - 1, dataB[0]);
-
-            return dataCompletaA - dataCompletaB;
-        }
-
-        return 0;
+        return giornataA - giornataB;
     });
 
     conteggio.textContent = partiteFiltrate.length + " partite trovate";
@@ -546,36 +661,14 @@ function mostraPartite() {
         const elemento = document.createElement("article");
         elemento.className = "risultato-card";
 
-        const punteggioMatch = (partita.risultato || "")
-            .match(/(\d+)\s*-\s*(\d+)/);
+        const esito = TTPartite.esito(partita, squadra);
 
-        if (punteggioMatch) {
-            const puntiCasa = Number(punteggioMatch[1]);
-            const puntiTrasferta = Number(punteggioMatch[2]);
-
-            const squadraInCasa =
-                normalizza(partita.casa).includes(squadra);
-
-            const squadraInTrasferta =
-                normalizza(partita.trasferta).includes(squadra);
-
-            const vittoria = squadraInCasa
-                ? puntiCasa > puntiTrasferta
-                : squadraInTrasferta && puntiTrasferta > puntiCasa;
-
-            const sconfitta = squadraInCasa
-                ? puntiCasa < puntiTrasferta
-                : squadraInTrasferta && puntiTrasferta < puntiCasa;
-
-            if (vittoria) {
-                elemento.classList.add("vittoria");
-            } else if (sconfitta) {
-                elemento.classList.add("sconfitta");
-            }
+        if (esito) {
+            elemento.classList.add(esito);
         }
 
         const risultato = (partita.risultato || "").trim();
-        const giocata = risultato !== "" && risultato !== "-";
+        const giocata = TTPartite.punteggio(partita) !== null;
 
         const giornata = document.createElement("div");
         giornata.className = "risultato-giornata";
@@ -609,6 +702,58 @@ function mostraPartite() {
     });
 }
 
+// CLASSIFICA CALCOLATA DAI RISULTATI
+
+function mostraClassifica() {
+    const box = document.getElementById("classifica");
+    const titolo = document.getElementById("classifica-titolo");
+    const corpo = document.getElementById("classifica-corpo");
+    const configurazione = campionati[campionatoAttivo];
+    const nostra = TTPartite.normalizza(configurazione.squadra);
+
+    const righe = TTPartite.classifica(partiteCampionato);
+    const giocate = righe.some(riga => riga.giocate > 0);
+
+    if (righe.length === 0 || !giocate) {
+        box.hidden = true;
+        return;
+    }
+
+    titolo.textContent = "Classifica " + configurazione.nome;
+    corpo.innerHTML = "";
+
+    righe.forEach((riga, indice) => {
+        const tr = document.createElement("tr");
+
+        if (TTPartite.normalizza(riga.nome).includes(nostra)) {
+            tr.className = "classifica-nostra";
+        }
+
+        const differenza = riga.incontriVinti - riga.incontriPersi;
+
+        [
+            indice + 1,
+            riga.nome,
+            riga.giocate,
+            riga.vinte,
+            riga.perse,
+            riga.incontriVinti + "-" + riga.incontriPersi,
+            (differenza > 0 ? "+" : "") + differenza
+        ].forEach((valore, colonna) => {
+            const td = document.createElement(colonna === 1 ? "th" : "td");
+
+            if (colonna === 1) td.scope = "row";
+
+            td.textContent = valore;
+            tr.appendChild(td);
+        });
+
+        corpo.appendChild(tr);
+    });
+
+    box.hidden = false;
+}
+
 // SELEZIONE CAMPIONATO
 
 document.querySelectorAll("[data-campionato]").forEach(pulsante => {
@@ -636,6 +781,17 @@ document.querySelectorAll("[data-filtro]").forEach(pulsante => {
         mostraPartite();
     });
 });
+
+// Apre direttamente un campionato da un link (es. risultati.html#C1).
+const campionatoIndirizzo = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+
+if (campionati[campionatoIndirizzo]) {
+    campionatoAttivo = campionatoIndirizzo;
+
+    document.querySelectorAll("[data-campionato]").forEach(bottone => {
+        bottone.classList.toggle("attivo", bottone.dataset.campionato === campionatoAttivo);
+    });
+}
 
 caricaPartite();
 
@@ -710,5 +866,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 });
 </script>
 
+<script src="js/comune.js"></script>
 </body>
 </html>

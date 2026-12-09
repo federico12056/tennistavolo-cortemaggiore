@@ -504,15 +504,209 @@
     }
 
 }
+        /* LE NOSTRE PARTITE */
+
+        .home-partite-colonne {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .home-partite-colonne h3 {
+            margin: 0 0 14px;
+            color: #173c70;
+        }
+
+        .home-partite-elenco {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .home-partita a {
+            display: block;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #ffffff;
+            border-left: 5px solid #c8d1dd;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            color: #202735;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .home-partita a:hover,
+        .home-partita a:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .home-partita.vittoria a {
+            border-left-color: #2e9d62;
+        }
+
+        .home-partita.sconfitta a {
+            border-left-color: #d9534f;
+        }
+
+        .home-partita-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: #687386;
+            font-size: 0.85rem;
+        }
+
+        .home-partita-campionato {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #173c70;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .home-partita-esito {
+            margin-left: auto;
+            font-weight: 700;
+        }
+
+        .home-partita.vittoria .home-partita-esito {
+            color: #237a4b;
+        }
+
+        .home-partita.sconfitta .home-partita-esito {
+            color: #b3262e;
+        }
+
+        .home-partita-squadre {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            column-gap: 14px;
+            row-gap: 4px;
+            font-size: 0.92rem;
+        }
+
+        .home-partita-squadra {
+            font-weight: 500;
+        }
+
+        .home-partita-punti {
+            min-width: 1.4em;
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #687386;
+        }
+
+        .home-partita-squadra.vincente,
+        .home-partita-punti.vincente {
+            font-weight: 800;
+            color: #173c70;
+        }
+
+        .home-partita-vuota {
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #687386;
+        }
+
+        .home-partite-link,
+        .link-mappa {
+            display: inline-block;
+            margin-top: 22px;
+            color: #1458a6;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .link-mappa {
+            margin-top: 6px;
+        }
+
+        .home-partite-link:hover,
+        .link-mappa:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTATTI HOMEPAGE */
+
+        .home-contatti-griglia {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .home-contatto {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 18px 20px;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            color: #173c70;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+            transition: transform 0.2s ease;
+        }
+
+        .home-contatto:hover,
+        .home-contatto:focus-visible {
+            transform: translateY(-2px);
+        }
+
+        .home-contatto-etichetta {
+            color: #687386;
+            font-size: 0.85rem;
+        }
+
+        .home-contatti-social {
+            margin-top: 20px;
+        }
+
+        .home-contatti-social a {
+            color: #1458a6;
+            font-weight: 700;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .home-partita a,
+            .home-contatto {
+                transition: none;
+            }
+        }
     </style>
+    <!-- ICONE, ANTEPRIME SOCIAL E MOTORI DI RICERCA -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#102747">
+    <link rel="canonical" href="https://ttcortemaggiore.eu/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tennistavolo Cortemaggiore">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Tennistavolo Cortemaggiore · Passione, sport e squadra dal 1989">
+    <meta property="og:description" content="Scopri il Tennistavolo Cortemaggiore: squadre, giocatori, risultati, sponsor e lezioni private.">
+    <meta property="og:url" content="https://ttcortemaggiore.eu/">
+    <meta property="og:image" content="https://ttcortemaggiore.eu/img/anteprima-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo del Tennistavolo Cortemaggiore">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
 
 <header class="header">
-
     <a href="index.html" class="logo">
-        <img src="img/logo.png" alt="Tennistavolo Cortemaggiore">
+        <img src="img/logo.png" alt="Tennistavolo Cortemaggiore" width="618" height="266">
     </a>
 
     <button class="mobile-menu-toggle"
@@ -523,16 +717,15 @@
     </button>
 
     <nav class="menu" id="site-menu" aria-label="Menu principale">
-        <a href="index.html">Home</a>
+        <a href="index.html" aria-current="page">Home</a>
         <a href="societa.html">Società</a>
         <a href="squadre.html">Squadre e giocatori</a>
-        <a href="notizie.html">News e annunci</a>
         <a href="risultati.html">Risultati</a>
+        <a href="notizie.html">News e annunci</a>
         <a href="galleria.html">Galleria</a>
         <a href="lezioni.html">Lezioni</a>
         <a href="contatti.html">Contatti</a>
     </nav>
-
 </header>
 
 <main>
@@ -630,6 +823,39 @@
 
 </section>
 
+    <!-- ULTIMI RISULTATI E PROSSIME PARTITE -->
+
+    <section class="section home-partite" aria-labelledby="home-partite-titolo">
+
+        <div class="training-header">
+            <span class="training-kicker">CAMPIONATI FITeT</span>
+            <h2 id="home-partite-titolo">Le nostre partite</h2>
+            <p>Gli ultimi risultati e i prossimi incontri di tutte le squadre, aggiornati in automatico.</p>
+        </div>
+
+        <div class="home-partite-colonne">
+
+            <div>
+                <h3>Ultimi risultati</h3>
+                <ul class="home-partite-elenco" data-elenco="risultati">
+                    <li class="home-partita-vuota">Caricamento...</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Prossime partite</h3>
+                <ul class="home-partite-elenco" data-elenco="prossime">
+                    <li class="home-partita-vuota">Caricamento...</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <a class="home-partite-link" href="risultati.html">Tutti i risultati e le classifiche →</a>
+
+    </section>
+
+
     <!-- ALLENAMENTI -->
 
     <section class="section">
@@ -656,6 +882,13 @@
             <h3>Palestra Oratorio ANSPI</h3>
 
             <p>Via B. Brighenti 3, Cortemaggiore (PC)</p>
+
+            <a class="link-mappa"
+               href="https://www.google.com/maps/search/?api=1&amp;query=Via+Boni+Brighenti+3%2C+29016+Cortemaggiore+PC"
+               target="_blank"
+               rel="noopener noreferrer">
+                Apri in Google Maps ↗
+            </a>
 
         </div>
 
@@ -782,6 +1015,51 @@
     </section>
 
 
+    <!-- CONTATTI -->
+
+    <section class="section home-contatti" aria-labelledby="home-contatti-titolo">
+
+        <div class="training-header">
+            <span class="training-kicker">VUOI PROVARE?</span>
+            <h2 id="home-contatti-titolo">Contattaci</h2>
+            <p>Per informazioni su allenamenti, squadre e lezioni, scrivici o chiamaci: la prima prova è un ottimo modo per iniziare.</p>
+        </div>
+
+        <div class="home-contatti-griglia">
+
+            <a class="home-contatto" href="tel:+393286447174">
+                <span class="home-contatto-etichetta">Francesco Colombi</span>
+                <strong>328 644 7174</strong>
+            </a>
+
+            <a class="home-contatto" href="tel:+393409941584">
+                <span class="home-contatto-etichetta">Federico Vacca</span>
+                <strong>340 994 1584</strong>
+            </a>
+
+            <a class="home-contatto" href="mailto:ttcortemaggiore1989@gmail.com">
+                <span class="home-contatto-etichetta">E-mail</span>
+                <strong>ttcortemaggiore1989@gmail.com</strong>
+            </a>
+
+            <a class="home-contatto" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Boni+Brighenti+3%2C+29016+Cortemaggiore+PC"
+               target="_blank" rel="noopener noreferrer">
+                <span class="home-contatto-etichetta">Palestra Oratorio ANSPI</span>
+                <strong>Via B. Brighenti 3, Cortemaggiore ↗</strong>
+            </a>
+
+        </div>
+
+        <p class="home-contatti-social">
+            Seguici su
+            <a href="https://www.facebook.com/tennistavolo.corte/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            e
+            <a href="https://www.instagram.com/tennistavolo_corte/" target="_blank" rel="noopener noreferrer">Instagram</a>.
+        </p>
+
+    </section>
+
+
     <!-- SPONSOR -->
 
     <section class="section sponsors">
@@ -802,7 +1080,7 @@
 
 <!-- SUPABASE E CARICAMENTO IMMAGINI HOMEPAGE -->
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/vendor/supabase.js"></script>
 
 <script>
 
@@ -1197,7 +1475,7 @@ if (
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Metronotte">
-                <img src="img/sponsor/metronotte.svg"
+                <img src="img/sponsor/metronotte.webp"
                      alt="Metronotte"
                      loading="lazy">
             </a>
@@ -1206,7 +1484,7 @@ if (
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Fumara">
-                <img src="img/sponsor/fumara.svg"
+                <img src="img/sponsor/fumara.webp"
                      alt="Fumara"
                      loading="lazy">
             </a>
@@ -1215,7 +1493,7 @@ if (
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Quoting 24">
-                <img src="img/sponsor/quoting24.svg"
+                <img src="img/sponsor/quoting24.webp"
                      alt="Quoting 24"
                      loading="lazy">
             </a>
@@ -1251,7 +1529,7 @@ if (
                target="_blank"
                rel="noopener noreferrer"
                aria-label="GM Termosanitari">
-                <img src="img/sponsor/gm-termosanitari.svg"
+                <img src="img/sponsor/gm-termosanitari.webp"
                      alt="GM Termosanitari"
                      loading="lazy">
             </a>
@@ -1266,7 +1544,7 @@ if (
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Devoti">
-                <img src="img/sponsor/devoti.svg"
+                <img src="img/sponsor/devoti.webp"
                      alt="Devoti"
                      loading="lazy">
             </a>
@@ -1275,7 +1553,7 @@ if (
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Corteauto">
-                <img src="img/sponsor/corteauto.svg"
+                <img src="img/sponsor/corteauto.webp"
                      alt="Corteauto"
                      loading="lazy">
             </a>
@@ -1284,7 +1562,20 @@ if (
 
     </div>
 
-    <p>© 2026 Tennistavolo Cortemaggiore SSD a r.l.</p>
+    <p class="footer-social">
+        <a href="https://www.facebook.com/tennistavolo.corte/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Pagina Facebook del Tennistavolo Cortemaggiore">
+            <img src="img/social/facebook.svg" alt="" width="22" height="22">
+        </a>
+        <a href="https://www.instagram.com/tennistavolo_corte/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Profilo Instagram del Tennistavolo Cortemaggiore">
+            <img src="img/social/instagram.svg" alt="" width="22" height="22">
+        </a>
+    </p>
+
+    <p>© <span class="anno-corrente">2026</span> Tennistavolo Cortemaggiore SSD a r.l.</p>
 
     <p>
         <a href="privacy.html">Privacy Policy</a>
@@ -1517,5 +1808,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 });
 </script>
+<script src="js/partite.js"></script>
+<script src="js/home-partite.js"></script>
+<script src="js/comune.js"></script>
 </body>
 </html>

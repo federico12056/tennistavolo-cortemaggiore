@@ -39,7 +39,7 @@ jobs:
         run: |
           # Se un campionato fallisce, gli altri vengono comunque aggiornati
           for script in \
-            strumenti/recupera_risultati.py \
+            strumenti/recupera_risultati_d1.py \
             strumenti/recupera_risultati_b2.py \
             strumenti/recupera_risultati_c1.py \
             strumenti/recupera_risultati_d2.py \

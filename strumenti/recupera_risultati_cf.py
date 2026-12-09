@@ -46,6 +46,11 @@ destinazione = (
     / "risultati-cf.json"
 )
 
+# Se il portale non restituisce partite (pagina cambiata o non disponibile)
+# non sovrascrive i risultati già pubblicati.
+if not partite:
+    raise SystemExit("Nessuna partita trovata: file non aggiornato.")
+
 with open(destinazione, "w", encoding="utf-8") as file:
     json.dump(partite, file, ensure_ascii=False, indent=2)
 

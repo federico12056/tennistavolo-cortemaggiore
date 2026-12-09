@@ -11,31 +11,50 @@
           content="Scopri le aziende e i partner che sostengono il Tennistavolo Cortemaggiore.">
 
     <link rel="stylesheet" href="css/style.css">
+    <!-- ICONE, ANTEPRIME SOCIAL E MOTORI DI RICERCA -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#102747">
+    <link rel="canonical" href="https://ttcortemaggiore.eu/sponsor.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tennistavolo Cortemaggiore">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Sponsor | Tennistavolo Cortemaggiore">
+    <meta property="og:description" content="Scopri le aziende e i partner che sostengono il Tennistavolo Cortemaggiore.">
+    <meta property="og:url" content="https://ttcortemaggiore.eu/sponsor.html">
+    <meta property="og:image" content="https://ttcortemaggiore.eu/img/anteprima-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo del Tennistavolo Cortemaggiore">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
 
     <header class="header">
-        <div class="logo">
-        <a class="logo" href="index.html" aria-label="Tennistavolo Cortemaggiore - Home">
-    <img src="img/logo.png" alt="Tennistavolo Cortemaggiore">
-        </div>
+    <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Tennistavolo Cortemaggiore" width="618" height="266">
+    </a>
 
-        <nav class="menu">
-            <a href="index.html">Home</a>
+    <button class="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-menu">
+        ☰ <span>Menu</span>
+    </button>
 
-            <div class="dropdown">
-                <a href="societa.html">La società ▾</a>
-
-                <div class="dropdown-content">
-                    <a href="societa.html">Chi siamo</a>
-                    <a href="sponsor.html">Sponsor</a>
-                </div>
-            </div>
-
-            <a href="index.html#contatti">Contatti</a>
-        </nav>
-    </header>
+    <nav class="menu" id="site-menu" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="societa.html" aria-current="page">Società</a>
+        <a href="squadre.html">Squadre e giocatori</a>
+        <a href="risultati.html">Risultati</a>
+        <a href="notizie.html">News e annunci</a>
+        <a href="galleria.html">Galleria</a>
+        <a href="lezioni.html">Lezioni</a>
+        <a href="contatti.html">Contatti</a>
+    </nav>
+</header>
 
     <main>
 
@@ -65,7 +84,7 @@
                        href="https://www.metronottevigilanza.it/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        <img src="img/sponsor/metronotte.svg"
+                        <img src="img/sponsor/metronotte.webp"
                              alt="Logo Metronotte">
                     </a>
 
@@ -85,7 +104,7 @@
                        href="https://www.fumara.it/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        <img src="img/sponsor/fumara.svg"
+                        <img src="img/sponsor/fumara.webp"
                              alt="Logo Fumara">
                     </a>
 
@@ -105,7 +124,7 @@
                        href="https://welcome.quoting24.com/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        <img src="img/sponsor/quoting24.svg"
+                        <img src="img/sponsor/quoting24.webp"
                              alt="Logo Quoting 24">
                     </a>
 
@@ -185,7 +204,7 @@
                        href="https://www.gmtermosanitari.it/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        <img src="img/sponsor/gm-termosanitari.svg"
+                        <img src="img/sponsor/gm-termosanitari.webp"
                              alt="Logo GM Termosanitari">
                     </a>
 
@@ -215,7 +234,7 @@
                        href="https://www.devoti-ecologia.it/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        <img src="img/sponsor/devoti.svg"
+                        <img src="img/sponsor/devoti.webp"
                              alt="Logo Devoti">
                     </a>
 
@@ -235,7 +254,7 @@
                        href="https://www.corteauto.com/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        <img src="img/sponsor/corteauto.svg"
+                        <img src="img/sponsor/corteauto.webp"
                              alt="Logo Corteauto">
                     </a>
 
@@ -258,70 +277,116 @@
 <footer class="site-footer">
 
     <div class="footer-sponsors">
+
         <p class="footer-sponsors-title">I nostri sponsor</p>
 
         <div class="footer-sponsors-logos">
+
             <a href="https://www.metronottevigilanza.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Metronotte">
-                <img src="img/sponsor/metronotte.svg" alt="Metronotte" loading="lazy">
+                <img src="img/sponsor/metronotte.webp"
+                     alt="Metronotte"
+                     loading="lazy">
             </a>
 
             <a href="https://www.fumara.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Fumara">
-                <img src="img/sponsor/fumara.svg" alt="Fumara" loading="lazy">
+                <img src="img/sponsor/fumara.webp"
+                     alt="Fumara"
+                     loading="lazy">
             </a>
 
             <a href="https://welcome.quoting24.com/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Quoting 24">
-                <img src="img/sponsor/quoting24.svg" alt="Quoting 24" loading="lazy">
+                <img src="img/sponsor/quoting24.webp"
+                     alt="Quoting 24"
+                     loading="lazy">
             </a>
 
             <a href="https://www.gruppoteco.com/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="TECO">
-                <img src="img/sponsor/teco.svg" alt="TECO" loading="lazy">
+                <img src="img/sponsor/teco.svg"
+                     alt="TECO"
+                     loading="lazy">
             </a>
 
             <a href="https://www.meteservizi.it/home-page-it"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Mete">
-                <img src="img/sponsor/mete.svg" alt="Mete" loading="lazy">
+                <img src="img/sponsor/mete.svg"
+                     alt="Mete"
+                     loading="lazy">
             </a>
 
             <a href="https://cattina.info/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Cattina">
-                <img src="img/sponsor/cattina.svg" alt="Cattina" loading="lazy">
+                <img src="img/sponsor/cattina.svg"
+                     alt="Cattina"
+                     loading="lazy">
             </a>
 
             <a href="https://www.gmtermosanitari.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="GM Termosanitari">
-                <img src="img/sponsor/gm-termosanitari.svg" alt="GM Termosanitari" loading="lazy">
+                <img src="img/sponsor/gm-termosanitari.webp"
+                     alt="GM Termosanitari"
+                     loading="lazy">
             </a>
 
             <span class="footer-sponsor-no-link">
-                <img src="img/sponsor/costantini.svg" alt="Costantini" loading="lazy">
+                <img src="img/sponsor/costantini.svg"
+                     alt="Costantini"
+                     loading="lazy">
             </span>
 
             <a href="https://www.devoti-ecologia.it/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Devoti">
-                <img src="img/sponsor/devoti.svg" alt="Devoti" loading="lazy">
+                <img src="img/sponsor/devoti.webp"
+                     alt="Devoti"
+                     loading="lazy">
             </a>
 
             <a href="https://www.corteauto.com/"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                aria-label="Corteauto">
-                <img src="img/sponsor/corteauto.svg" alt="Corteauto" loading="lazy">
+                <img src="img/sponsor/corteauto.webp"
+                     alt="Corteauto"
+                     loading="lazy">
             </a>
+
         </div>
+
     </div>
 
-    <p>© 2026 Tennistavolo Cortemaggiore SSD a r.l.</p>
+    <p class="footer-social">
+        <a href="https://www.facebook.com/tennistavolo.corte/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Pagina Facebook del Tennistavolo Cortemaggiore">
+            <img src="img/social/facebook.svg" alt="" width="22" height="22">
+        </a>
+        <a href="https://www.instagram.com/tennistavolo_corte/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Profilo Instagram del Tennistavolo Cortemaggiore">
+            <img src="img/social/instagram.svg" alt="" width="22" height="22">
+        </a>
+    </p>
+
+    <p>© <span class="anno-corrente">2026</span> Tennistavolo Cortemaggiore SSD a r.l.</p>
 
     <p>
         <a href="privacy.html">Privacy Policy</a>
@@ -333,5 +398,6 @@
 
 </footer>
 
+<script src="js/comune.js" data-menu></script>
 </body>
 </html>

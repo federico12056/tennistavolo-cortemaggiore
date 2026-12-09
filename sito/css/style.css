@@ -1297,3 +1297,47 @@ footer.site-footer p a {
         line-height: 1.75;
     }
 }
+
+/* Voce di menu della pagina corrente */
+.menu a[aria-current="page"] {
+    color: #d83a42;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .header .menu > a[aria-current="page"] {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
+    }
+}
+
+/* Icone social nel footer */
+.site-footer .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px 0 14px;
+}
+
+.site-footer .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    text-decoration: none;
+}
+
+.site-footer .footer-social img {
+    display: block;
+}
+
+/* Loghi centrati nelle schede sponsor
+   (prevale sulla regola generale ".card a") */
+.sponsor-card .sponsor-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
