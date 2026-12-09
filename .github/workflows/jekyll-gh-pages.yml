@@ -15,11 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pubblica:
+  # 1. Prepara il pacchetto con i file del sito
+  prepara:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Scarica il repository
@@ -33,6 +31,15 @@ jobs:
         with:
           path: sito
 
+  # 2. Pubblica il pacchetto (parte solo quando il pacchetto è pronto)
+  pubblica:
+    needs: prepara
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Pubblica il sito
         id: deployment
         uses: actions/deploy-pages@v4
