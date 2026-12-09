@@ -1,0 +1,84 @@
+name: Aggiorna risultati FITeT
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installa le librerie
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
+
+      - name: Aggiorna tutti i campionati
+        run: |
+          # Se un campionato fallisce, gli altri vengono comunque aggiornati
+          for script in \
+            strumenti/recupera_risultati.py \
+            strumenti/recupera_risultati_b2.py \
+            strumenti/recupera_risultati_c1.py \
+            strumenti/recupera_risultati_d2.py \
+            strumenti/recupera_risultati_d3a.py \
+            strumenti/recupera_risultati_d3b.py \
+            strumenti/recupera_risultati_cf.py
+          do
+            echo "== $script"
+            python "$script" || echo "::warning::$script non è riuscito"
+          done
+
+      - name: Salva i risultati aggiornati
+        id: salva
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sito/*.json
+          if git diff --cached --quiet; then
+            echo "Nessun risultato da aggiornare."
+            echo "cambiati=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Aggiornamento automatico risultati FITeT"
+            git push
+            echo "cambiati=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Un push fatto dal bot NON avvia il workflow di pubblicazione,
+      # quindi il sito viene ripubblicato qui quando i risultati cambiano.
+      - name: Configura GitHub Pages
+        if: steps.salva.outputs.cambiati == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@v5
+
+      - name: Prepara i file del sito
+        if: steps.salva.outputs.cambiati == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: sito
+
+      - name: Pubblica il sito
+        id: deployment
+        if: steps.salva.outputs.cambiati == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/deploy-pages@v4
