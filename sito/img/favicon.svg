@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#102747"/>
-  <g transform="rotate(35 32 32)">
-    <rect x="28" y="36" width="8" height="22" rx="3" fill="#ffffff"/>
-    <circle cx="32" cy="24" r="17" fill="#d83a42"/>
+  <!-- Emblema del logo del Tennistavolo Cortemaggiore:
+       racchetta rossa con la "C" nera -->
+  <g fill="#ff1010" stroke="#4a1010" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M20 35.5 L4.2 52.6 Q1.8 55.6 4.2 58.4 Q7 60.9 10 58.4 L28.6 44.2 Z"/>
+    <ellipse cx="35.5" cy="26" rx="25" ry="22" transform="rotate(-42 35.5 26)"/>
   </g>
-  <circle cx="49" cy="14" r="5" fill="#ffffff"/>
+  <path d="M51.4 27.4 A11.6 11.6 0 1 1 51.4 14.6" fill="none" stroke="#111111" stroke-width="7"/>
+  <circle cx="41.4" cy="21" r="4.9" fill="#ffffff"/>
 </svg>
