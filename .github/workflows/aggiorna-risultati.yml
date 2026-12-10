@@ -2,9 +2,9 @@ name: Aggiorna risultati FITeT
 
 on:
   schedule:
-    # Minuti 7 e 37: GitHub consiglia di evitare lo scoccare dell'ora e della
+    # Minuti 11 e 41: GitHub consiglia di evitare lo scoccare dell'ora e della
     # mezz'ora, quando le esecuzioni programmate vengono spesso ritardate o saltate.
-    - cron: "7,37 * * * *"
+    - cron: "11,41 * * * *"
   workflow_dispatch:
 
 permissions:
