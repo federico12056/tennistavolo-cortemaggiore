@@ -36,7 +36,7 @@
     "data": "10/10/2026",
     "ora": "16.00",
     "risultato": "1 - 6",
-    "casa": "TECO CORTEMAGGIORE",
+    "casa": "TECO COSTANTINI",
     "trasferta": "AUDAX Noleggio Eventi"
   },
   {
@@ -45,7 +45,7 @@
     "ora": "16.00",
     "risultato": "-",
     "casa": "AUDAX Noleggio Eventi",
-    "trasferta": "TECO CORTEMAGGIORE"
+    "trasferta": "TECO COSTANTINI"
   },
   {
     "giornata": "2^ Giornata",
@@ -69,14 +69,14 @@
     "ora": "10.00",
     "risultato": "3 - 4",
     "casa": "SIDEMAC S. POLO",
-    "trasferta": "TECO CORTEMAGGIORE"
+    "trasferta": "TECO COSTANTINI"
   },
   {
     "giornata": "9^ Giornata",
     "data": "30/01/2027",
     "ora": "16.00",
     "risultato": "-",
-    "casa": "TECO CORTEMAGGIORE",
+    "casa": "TECO COSTANTINI",
     "trasferta": "SIDEMAC S. POLO"
   },
   {
@@ -132,7 +132,7 @@
     "data": "07/11/2026",
     "ora": "16.00",
     "risultato": "3 - 4",
-    "casa": "TECO CORTEMAGGIORE",
+    "casa": "TECO COSTANTINI",
     "trasferta": "PREMIX S. POLO"
   },
   {
@@ -141,7 +141,7 @@
     "ora": "10.00",
     "risultato": "-",
     "casa": "PREMIX S. POLO",
-    "trasferta": "TECO CORTEMAGGIORE"
+    "trasferta": "TECO COSTANTINI"
   },
   {
     "giornata": "4^ Giornata",
@@ -213,14 +213,14 @@
     "ora": "10.00",
     "risultato": "2 - 5",
     "casa": "CDR GIOVANI",
-    "trasferta": "TECO CORTEMAGGIORE"
+    "trasferta": "TECO COSTANTINI"
   },
   {
     "giornata": "12^ Giornata",
     "data": "06/03/2027",
     "ora": "16.00",
     "risultato": "-",
-    "casa": "TECO CORTEMAGGIORE",
+    "casa": "TECO COSTANTINI",
     "trasferta": "CDR GIOVANI"
   },
   {
@@ -276,7 +276,7 @@
     "data": "12/12/2026",
     "ora": "16.00",
     "risultato": "6 - 1",
-    "casa": "TECO CORTEMAGGIORE",
+    "casa": "TECO COSTANTINI",
     "trasferta": "ASD VELOSPORT CARPI"
   },
   {
@@ -285,7 +285,7 @@
     "ora": "16.00",
     "risultato": "-",
     "casa": "ASD VELOSPORT CARPI",
-    "trasferta": "TECO CORTEMAGGIORE"
+    "trasferta": "TECO COSTANTINI"
   },
   {
     "giornata": "7^ Giornata",
@@ -325,14 +325,14 @@
     "ora": "16.00",
     "risultato": "2 - 5",
     "casa": "TT ARSENAL - TRANSCOOP",
-    "trasferta": "TECO CORTEMAGGIORE"
+    "trasferta": "TECO COSTANTINI"
   },
   {
     "giornata": "14^ Giornata",
     "data": "17/04/2027",
     "ora": "16.00",
     "risultato": "-",
-    "casa": "TECO CORTEMAGGIORE",
+    "casa": "TECO COSTANTINI",
     "trasferta": "TT ARSENAL - TRANSCOOP"
   }
 ]
