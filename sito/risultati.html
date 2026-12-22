@@ -607,6 +607,13 @@ async function caricaPartite() {
             TTPartite.coinvolge(partita, configurazione.squadra)
         );
 
+        // Mostra il nome della squadra come compare oggi sul portale FITeT.
+        const nome = TTPartite.nomeNostra(partite, configurazione.squadra);
+        if (nome) {
+            descrizione.textContent =
+                configurazione.descrizione.split(" · ")[0] + " · " + nome.toUpperCase();
+        }
+
         mostraPartite();
         mostraClassifica();
 
@@ -709,7 +716,6 @@ function mostraClassifica() {
     const titolo = document.getElementById("classifica-titolo");
     const corpo = document.getElementById("classifica-corpo");
     const configurazione = campionati[campionatoAttivo];
-    const nostra = TTPartite.normalizza(configurazione.squadra);
 
     const righe = TTPartite.classifica(partiteCampionato);
     const giocate = righe.some(riga => riga.giocate > 0);
@@ -725,7 +731,7 @@ function mostraClassifica() {
     righe.forEach((riga, indice) => {
         const tr = document.createElement("tr");
 
-        if (TTPartite.normalizza(riga.nome).includes(nostra)) {
+        if (TTPartite.eNostra(riga.nome, configurazione.squadra)) {
             tr.className = "classifica-nostra";
         }
 

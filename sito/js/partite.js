@@ -46,8 +46,8 @@ window.TTPartite = (function () {
         D3B: {
             nome: "Serie D3/B",
             file: "risultati-d3b.json",
-            squadra: "TECO CORTEMAGGIORE",
-            descrizione: "Campionato regionale D3/B · TECO CORTEMAGGIORE",
+            squadra: "TECO COSTANTINI",
+            descrizione: "Campionato regionale D3/B · TECO COSTANTINI",
             calendario: "https://portale.fitet.org/risultati/campionati/Calendario.asp?CAM=914&ANNO=41"
         },
         CF: {
@@ -90,11 +90,28 @@ window.TTPartite = (function () {
         return trovato ? [Number(trovato[1]), Number(trovato[2])] : null;
     }
 
-    function coinvolge(partita, squadra) {
-        const nome = normalizza(squadra);
+    // Una squadra è nostra se ha il nome indicato oppure se inizia con "TECO":
+    // così il sito continua a riconoscerla anche se FITeT cambia il nome
+    // dello sponsor (es. D3/B, rinominata da TECO CORTEMAGGIORE a TECO COSTANTINI).
+    function eNostra(nome, squadra) {
+        const testo = normalizza(nome);
 
-        return normalizza(partita.casa).includes(nome) ||
-            normalizza(partita.trasferta).includes(nome);
+        return (squadra && testo.includes(normalizza(squadra))) ||
+            /^TECO\b/.test(testo);
+    }
+
+    function coinvolge(partita, squadra) {
+        return eNostra(partita.casa, squadra) || eNostra(partita.trasferta, squadra);
+    }
+
+    // Nome della nostra squadra come scritto oggi sul portale FITeT.
+    function nomeNostra(partite, squadra) {
+        for (const partita of partite) {
+            if (eNostra(partita.casa, squadra)) return partita.casa.trim().replace(/\s+/g, " ");
+            if (eNostra(partita.trasferta, squadra)) return partita.trasferta.trim().replace(/\s+/g, " ");
+        }
+
+        return "";
     }
 
     // "vittoria", "sconfitta" oppure "" dal punto di vista della squadra.
@@ -103,7 +120,7 @@ window.TTPartite = (function () {
 
         if (!punti || punti[0] === punti[1]) return "";
 
-        const inCasa = normalizza(partita.casa).includes(normalizza(squadra));
+        const inCasa = eNostra(partita.casa, squadra);
         const vinceCasa = punti[0] > punti[1];
 
         return inCasa === vinceCasa ? "vittoria" : "sconfitta";
@@ -189,7 +206,9 @@ window.TTPartite = (function () {
         normalizza: normalizza,
         leggiData: leggiData,
         punteggio: punteggio,
+        eNostra: eNostra,
         coinvolge: coinvolge,
+        nomeNostra: nomeNostra,
         esito: esito,
         carica: carica,
         classifica: classifica,
