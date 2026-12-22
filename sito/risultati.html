@@ -253,12 +253,6 @@
                 min-width: 0;
                 font-size: 0.85rem;
             }
-
-            /* Su telefono si nasconde la colonna "Partite" (resta la differenza) */
-            .classifica th:nth-child(6),
-            .classifica td:nth-child(6) {
-                display: none;
-            }
         }
 
         .classifica-nota {
@@ -385,7 +379,6 @@
                                 <th scope="col" title="Incontri vinti">V</th>
                                 <th scope="col" title="Incontri persi">P</th>
                                 <th scope="col" title="Partite vinte e perse">Partite</th>
-                                <th scope="col" title="Differenza partite">+/−</th>
                             </tr>
                         </thead>
                         <tbody id="classifica-corpo"></tbody>
@@ -394,7 +387,7 @@
 
                 <p class="classifica-nota">
                     Classifica calcolata dai risultati pubblicati
-                    (ordine: incontri vinti, poi differenza partite).
+                    (ordine: incontri vinti, poi differenza tra partite vinte e perse).
                     Non tiene conto di eventuali penalizzazioni:
                     fa fede la classifica ufficiale sul portale FITeT.
                 </p>
@@ -743,16 +736,13 @@ function mostraClassifica() {
             tr.className = "classifica-nostra";
         }
 
-        const differenza = riga.incontriVinti - riga.incontriPersi;
-
         [
             indice + 1,
             riga.nome,
             riga.giocate,
             riga.vinte,
             riga.perse,
-            riga.incontriVinti + "-" + riga.incontriPersi,
-            (differenza > 0 ? "+" : "") + differenza
+            riga.incontriVinti + "-" + riga.incontriPersi
         ].forEach((valore, colonna) => {
             const td = document.createElement(colonna === 1 ? "th" : "td");
 
