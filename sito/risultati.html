@@ -184,7 +184,12 @@
         /* CLASSIFICA */
 
         .classifica {
-            margin-top: 40px;
+            margin: 8px 0 40px;
+        }
+
+        .titolo-partite {
+            margin: 0 0 14px;
+            color: #173c70;
         }
 
         .classifica h2 {
@@ -366,6 +371,37 @@
                 <button type="button" data-campionato="CF">CF</button>
             </div>
 
+            <!-- CLASSIFICA -->
+            <section id="classifica" class="classifica" aria-labelledby="classifica-titolo" hidden>
+                <h2 id="classifica-titolo">Classifica</h2>
+
+                <div class="classifica-tabella">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col" title="Posizione">#</th>
+                                <th scope="col">Squadra</th>
+                                <th scope="col" title="Incontri giocati">G</th>
+                                <th scope="col" title="Incontri vinti">V</th>
+                                <th scope="col" title="Incontri persi">P</th>
+                                <th scope="col" title="Partite vinte e perse">Partite</th>
+                                <th scope="col" title="Differenza partite">+/−</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classifica-corpo"></tbody>
+                    </table>
+                </div>
+
+                <p class="classifica-nota">
+                    Classifica calcolata dai risultati pubblicati
+                    (ordine: incontri vinti, poi differenza partite).
+                    Non tiene conto di eventuali penalizzazioni:
+                    fa fede la classifica ufficiale sul portale FITeT.
+                </p>
+            </section>
+
+            <h2 class="titolo-partite">Le nostre partite</h2>
+
             <!-- FILTRO PARTITE -->
             <div class="risultati-filtri">
                 <button type="button" class="attivo" data-filtro="tutte">
@@ -399,34 +435,6 @@
                 <p>Caricamento dei risultati...</p>
             </div>
 
-            <!-- CLASSIFICA -->
-            <section id="classifica" class="classifica" aria-labelledby="classifica-titolo" hidden>
-                <h2 id="classifica-titolo">Classifica</h2>
-
-                <div class="classifica-tabella">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th scope="col" title="Posizione">#</th>
-                                <th scope="col">Squadra</th>
-                                <th scope="col" title="Incontri giocati">G</th>
-                                <th scope="col" title="Incontri vinti">V</th>
-                                <th scope="col" title="Incontri persi">P</th>
-                                <th scope="col" title="Partite vinte e perse">Partite</th>
-                                <th scope="col" title="Differenza partite">+/−</th>
-                            </tr>
-                        </thead>
-                        <tbody id="classifica-corpo"></tbody>
-                    </table>
-                </div>
-
-                <p class="classifica-nota">
-                    Classifica calcolata automaticamente dai risultati pubblicati
-                    (ordine: incontri vinti, poi differenza partite).
-                    Non tiene conto di eventuali penalizzazioni:
-                    fa fede la classifica ufficiale sul portale FITeT.
-                </p>
-            </section>
 
         </div>
     </section>
