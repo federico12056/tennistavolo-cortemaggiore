@@ -255,6 +255,10 @@
             }
         }
 
+        .classifica td:last-child {
+            font-weight: 800;
+        }
+
         .classifica-nota {
             margin-top: 10px;
             color: #687386;
@@ -378,7 +382,7 @@
                                 <th scope="col" title="Incontri giocati">G</th>
                                 <th scope="col" title="Incontri vinti">V</th>
                                 <th scope="col" title="Incontri persi">P</th>
-                                <th scope="col" title="Partite vinte e perse">Partite</th>
+                                <th scope="col" title="Punti in classifica">Punti</th>
                             </tr>
                         </thead>
                         <tbody id="classifica-corpo"></tbody>
@@ -387,7 +391,7 @@
 
                 <p class="classifica-nota">
                     Classifica calcolata dai risultati pubblicati
-                    (ordine: incontri vinti, poi differenza tra partite vinte e perse).
+                    (3 punti per la vittoria, 0 per la sconfitta; con il 4-3, 2 punti alla vincente e 1 alla perdente).
                     Non tiene conto di eventuali penalizzazioni:
                     fa fede la classifica ufficiale sul portale FITeT.
                 </p>
@@ -742,7 +746,7 @@ function mostraClassifica() {
             riga.giocate,
             riga.vinte,
             riga.perse,
-            riga.incontriVinti + "-" + riga.incontriPersi
+            riga.punti
         ].forEach((valore, colonna) => {
             const td = document.createElement(colonna === 1 ? "th" : "td");
 

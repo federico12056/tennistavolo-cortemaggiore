@@ -150,6 +150,7 @@ window.TTPartite = (function () {
                     giocate: 0,
                     vinte: 0,
                     perse: 0,
+                    punti: 0,
                     incontriVinti: 0,
                     incontriPersi: 0
                 });
@@ -175,17 +176,28 @@ window.TTPartite = (function () {
             trasferta.incontriVinti += punti[1];
             trasferta.incontriPersi += punti[0];
 
-            if (punti[0] > punti[1]) {
-                casa.vinte++;
-                trasferta.perse++;
-            } else if (punti[1] > punti[0]) {
-                trasferta.vinte++;
-                casa.perse++;
+            if (punti[0] === punti[1]) return;
+
+            const vincente = punti[0] > punti[1] ? casa : trasferta;
+            const perdente = punti[0] > punti[1] ? trasferta : casa;
+
+            vincente.vinte++;
+            perdente.perse++;
+
+            // Punti in classifica (formula FITeT): vittoria di misura
+            // (es. 4-3) 2 punti alla vincente e 1 alla perdente,
+            // altrimenti 3 punti alla vincente e 0 alla perdente.
+            if (Math.abs(punti[0] - punti[1]) === 1) {
+                vincente.punti += 2;
+                perdente.punti += 1;
+            } else {
+                vincente.punti += 3;
             }
         });
 
         return Array.from(squadre.values()).sort(function (a, b) {
-            return (b.vinte - a.vinte) ||
+            return (b.punti - a.punti) ||
+                (b.vinte - a.vinte) ||
                 (a.perse - b.perse) ||
                 ((b.incontriVinti - b.incontriPersi) - (a.incontriVinti - a.incontriPersi)) ||
                 (b.incontriVinti - a.incontriVinti) ||
